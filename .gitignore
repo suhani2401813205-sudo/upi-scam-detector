@@ -1,0 +1,32 @@
+# ===== SECRETS =====
+.env
+.env.*
+!.env.example
+
+# ===== NODE =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+client/build/
+client/dist/
+dist/
+build/
+
+# ===== PYTHON =====
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+.ipynb_checkpoints/
+ml-service/data/raw/
+
+# ===== LOGS =====
+*.log
+logs/
+
+# ===== OS + EDITOR =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
