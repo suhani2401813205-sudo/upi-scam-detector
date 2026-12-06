@@ -9,10 +9,11 @@
 
 import ast
 import os
-import re
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
+
+from text_utils import clean_text  # ek hi cleaning function sab jagah
 
 RAW = "data/raw"
 SEED = 42            # random_state: har baar same split mile
@@ -86,19 +87,8 @@ def load_uci():
 
 
 # ------------------------------------------------------------------
-# 2. CLEANING
+# 2. CLEANING: function text_utils.py mein hai (training + live prediction dono wahi use karte hain)
 # ------------------------------------------------------------------
-def clean_text(t: str) -> str:
-    t = str(t).lower()
-    # Link ko ek token banao: model ko "yahan link hai" ka signal mile, exact URL ka nahi
-    t = re.sub(r"(https?://\S+|www\.\S+|bit\.ly/\S+|t\.me/\S+|wa\.me/\S+)", " urltoken ", t)
-    # Bina http wale fake domains bhi pakdo, jaise kyc-update.in, bijli-kyc.co.in
-    t = re.sub(r"\b[\w-]+(\.[\w-]+)*\.(in|com|co|net|live|xyz|info|top|club)\b(/\S*)?", " urltoken ", t)
-    # Lambe numbers (phone, ref no, amount ke saath chipke digits) ko token banao
-    t = re.sub(r"\d{6,}", " longnumtoken ", t)
-    # Extra spaces hatao
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
 
 
 # ------------------------------------------------------------------

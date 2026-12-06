@@ -1,0 +1,11 @@
+{
+  "test_scam_precision": 0.985,
+  "test_scam_recall": 0.981,
+  "test_scam_f1": 0.983,
+  "mine_cv_scam_precision": 0.879,
+  "mine_cv_scam_recall": 0.967,
+  "mine_cv_scam_f1": 0.921,
+  "mine_weight": 3.0,
+  "train_rows": 5547,
+  "test_rows": 1387
+}
