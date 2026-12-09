@@ -1,0 +1,31 @@
+/* client/src/index.css */
+@import "tailwindcss";
+
+/* Hamare design ke colors ko naam diye. Ab bg-primary, text-risk-scam jaisi classes chalengi */
+@theme {
+  --color-primary: #4F46E5;
+  --color-primary-dark: #3730A3;
+  --color-accent: #14B8A6;
+  --color-navy: #0B1220;
+  --color-page: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+
+  /* Risk colors: poore app mein yahi teen (Safe / Suspicious / Scam) */
+  --color-risk-safe: #16A34A;
+  --color-risk-safe-bg: #DCFCE7;
+  --color-risk-warn: #F59E0B;
+  --color-risk-warn-bg: #FEF3C7;
+  --color-risk-scam: #DC2626;
+  --color-risk-scam-bg: #FEE2E2;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
