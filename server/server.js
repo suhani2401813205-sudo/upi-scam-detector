@@ -6,11 +6,16 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth");
 const checkRoutes = require("./routes/checkRoutes");
 const { authLimiter } = require("./middleware/rateLimit");
+const { warmUpML } = require("./services/mlClient");
 
 const app = express();
 
-// Deploy ke time (Render jaise proxy ke peeche) sahi IP pakadne ke liye Day 9 mein ye line on karenge:
-// app.set("trust proxy", 1);
+// Render jaise hosting pe server ek proxy ke peeche hota hai. Isko bataana padta hai, warna rate limiter
+// sabhi users ko ek hi IP (proxy ki) samajhta hai aur 30 checks/minute poore app ke liye ho jaate.
+// Render NODE_ENV=production set karta hai, isliye local pe ye band rehta hai.
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
 
 // CORS: sirf apna frontend allow karo. CLIENT_URL .env mein (comma se alag karke kai bhi de sakte ho)
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map((s) => s.trim());
@@ -22,6 +27,12 @@ app.use(express.json({ limit: "20kb" }));
 // Health check
 app.get("/", (req, res) => {
   res.json({ message: "Server chal raha hai" });
+});
+
+// Warm-up: frontend Home khulte hi ye call karta hai, taaki so rahe servers (Express + ML) pehle se jaag jaayein
+app.get("/api/warmup", (req, res) => {
+  warmUpML(); // ML service ko bhi jagao (uske jawab ka intezaar nahi)
+  res.json({ ok: true });
 });
 
 // Auth routes (login/signup pe rate limit alag se, brute force rokne ke liye)
@@ -56,3 +67,6 @@ const PORT = process.env.PORT || 5000;
 connectDB().then(() => {
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 });
+
+// Testing ke liye app export (server.js ko seedha chalane par koi farak nahi padta)
+module.exports = app;

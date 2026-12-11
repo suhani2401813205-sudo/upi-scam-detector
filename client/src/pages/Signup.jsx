@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import api, { getErrorMessage } from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useSlowHint } from "../hooks/useSlowHint.js";
+import WakeHint from "../components/WakeHint.jsx";
 
 // Password kitna mazboot hai: 0 se 4 tak points
 function passwordStrength(pw) {
@@ -21,6 +23,7 @@ export default function Signup() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const slow = useSlowHint(loading);
   const { token, login } = useAuth();
   const navigate = useNavigate();
 
@@ -109,6 +112,7 @@ export default function Signup() {
           {error && (
             <p className="text-sm bg-risk-scam-bg text-risk-scam rounded-lg px-3 py-2" role="alert">{error}</p>
           )}
+          <WakeHint show={slow} />
 
           <button type="submit" disabled={loading} className="w-full bg-primary hover:bg-primary-dark disabled:opacity-60 text-white font-medium py-2.5 rounded-lg">
             {loading ? "Creating account..." : "Sign Up"}

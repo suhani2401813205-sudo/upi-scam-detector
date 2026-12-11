@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import api, { getErrorMessage } from "../api/axios.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useSlowHint } from "../hooks/useSlowHint.js";
+import WakeHint from "../components/WakeHint.jsx";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -10,6 +12,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const slow = useSlowHint(loading); // hook hamesha early return se pehle
   const { token, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -84,6 +87,7 @@ export default function Login() {
           {error && (
             <p className="text-sm bg-risk-scam-bg text-risk-scam rounded-lg px-3 py-2" role="alert">{error}</p>
           )}
+          <WakeHint show={slow} />
 
           <button
             type="submit"

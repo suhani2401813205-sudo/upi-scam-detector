@@ -1,0 +1,88 @@
+// client/src/data/scamTypes.js
+// Learn page aur Home ke "Common scams" cards ka content (static data).
+// Alag file mein isliye ki dono jagah same data use ho. Example messages "Checker" mein bhi khulte hain.
+import { IdCard, ShieldAlert, QrCode, KeyRound, BriefcaseBusiness, Gift, Zap, Headset, Undo2 } from "lucide-react";
+
+export const SCAM_TYPES = [
+  {
+    id: "kyc",
+    title: "Fake KYC update",
+    icon: IdCard,
+    summary: "A message says your bank, wallet or SIM KYC has expired and your account will be blocked.",
+    flags: ["Tight deadline (\"24 hours\")", "Link is not from the official bank website", "Asks for OTP, PIN or card details"],
+    action: "Don't click. Open your bank's official app or visit the branch.",
+    example: "Aapka SBI account KYC expire ho gaya hai. Abhi update karein: sbi-kyc-update.in",
+  },
+  {
+    id: "digital-arrest",
+    title: "Digital arrest",
+    icon: ShieldAlert,
+    summary: "Someone posing as CBI, police or customs says you are linked to a crime and keeps you on a video call.",
+    flags: ["Claims of a parcel with drugs or money laundering", "Tells you not to tell anyone", "Demands money to \"close the case\""],
+    action: "Real agencies don't arrest people over video calls or collect fines on UPI. Hang up and call 1930.",
+    example: "Main CBI officer bol raha hoon. Aapke naam se illegal parcel pakda gaya hai. Video call pe aayiye aur kisi ko mat batana, warna giraftari hogi.",
+  },
+  {
+    id: "qr-collect",
+    title: "QR code / collect request",
+    icon: QrCode,
+    summary: "You are asked to scan a QR code or approve a request in order to \"receive\" money.",
+    flags: ["Buyer insists you scan a QR to get paid", "Asks you to enter your UPI PIN", "A \"collect request\" shows up in your UPI app"],
+    action: "You never need a PIN to receive money. Decline the request.",
+    example: "Aapko Rs 8000 receive karne ke liye ye QR code scan karein aur apna UPI PIN daalein.",
+  },
+  {
+    id: "otp-pin",
+    title: "OTP / PIN theft",
+    icon: KeyRound,
+    summary: "A caller or message asks for your OTP, UPI PIN or CVV for a \"refund\", \"cashback\" or \"verification\".",
+    flags: ["Offers a reward in exchange for an OTP", "Pretends to be bank staff", "Creates urgency"],
+    action: "Banks never ask for your OTP or PIN. Never share them with anyone.",
+    example: "OTP share karo aur Rs 2000 cashback pao! Abhi apna OTP is number pe bhejein.",
+  },
+  {
+    id: "fake-job",
+    title: "Fake job offers",
+    icon: BriefcaseBusiness,
+    summary: "Easy work-from-home tasks (liking videos, rating products) with high daily pay.",
+    flags: ["Asks for a registration or \"training\" fee", "Contact only via WhatsApp or Telegram", "Pay is far too high for the work"],
+    action: "Genuine employers don't charge you to hire you. Don't pay.",
+    example: "Part time job: ghar baithe roz Rs 5000 kamayein. YouTube videos like karo. Registration fee Rs 500. Abhi WhatsApp karein 98XXXXXXXX",
+  },
+  {
+    id: "lottery",
+    title: "Lottery / prize scams",
+    icon: Gift,
+    summary: "You have \"won\" a lottery, phone or lucky draw you never entered.",
+    flags: ["You never bought a ticket", "Asks for a processing or delivery fee first", "Pressure to claim quickly"],
+    action: "You can't win a contest you didn't enter. Ignore and delete.",
+    example: "Congratulations! Aapne 25 lakh ki lottery jeeti hai. Claim karne ke liye Rs 5000 processing fee bhejein.",
+  },
+  {
+    id: "electricity",
+    title: "Electricity bill disconnection",
+    icon: Zap,
+    summary: "A message says your power will be cut tonight unless you call a number or pay now.",
+    flags: ["Same-day cut-off threat", "Asks you to call a personal mobile number", "Payment link outside the official portal"],
+    action: "Check your bill on the electricity board's official app or website.",
+    example: "Dear customer, aapka bijli bill pending hai. Aaj raat 9:30 tak pay nahi kiya toh connection kat jayega. Call karein 98XXXXXXXX",
+  },
+  {
+    id: "refund-trick",
+    title: "Refund / wrong-transfer trick",
+    icon: Undo2,
+    summary: "A \"refund\" needs your PIN, or someone says they sent money by mistake and asks you to send it back.",
+    flags: ["Refund that needs your UPI PIN or card details", "Pressure or police threats to return money", "Contact from an unknown number"],
+    action: "Don't send money back yourself. Report it to your bank.",
+    example: "Aapka UPI refund Rs 4999 pending hai. Refund pane ke liye apna UPI PIN enter karein.",
+  },
+  {
+    id: "fake-care",
+    title: "Fake customer care numbers",
+    icon: Headset,
+    summary: "A helpline number found through search or a message turns out to belong to a scammer.",
+    flags: ["Number found in a random message or ad", "Asks you to install a screen-sharing app", "Asks for OTP or card details on the call"],
+    action: "Use only the number printed on your card or shown in the official app.",
+    example: "Dear customer, aapke account mein problem hai. Turant helpline pe call karein 9876543210 warna account band ho jayega.",
+  },
+];

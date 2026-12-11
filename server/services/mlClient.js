@@ -5,7 +5,9 @@
 // 127.0.0.1 use kiya (localhost nahi), kyunki Windows pe Node kabhi localhost ko IPv6 (::1) bana deta hai
 // aur FastAPI IPv4 pe sun raha hota hai.
 const ML_URL = process.env.ML_SERVICE_URL || "http://127.0.0.1:8000";
-const TIMEOUT_MS = 10000; // 10 second mein jawab nahi aaya toh haar maan lo
+// Free hosting pe ML service 15 min idle ke baad so jaati hai aur jagne mein ~1 minute lagta hai.
+// Isliye timeout lamba rakha hai (70 sec), warna pehli request hamesha fail hoti.
+const TIMEOUT_MS = 70000;
 
 async function analyzeText(text) {
   const controller = new AbortController();
@@ -42,4 +44,9 @@ async function analyzeText(text) {
   }
 }
 
-module.exports = { analyzeText };
+// ML service ko chupchap jagane ke liye (jawab ka intezaar nahi karte, galti ko ignore karte hain)
+function warmUpML() {
+  fetch(`${ML_URL}/`, { signal: AbortSignal.timeout(90000) }).catch(() => {});
+}
+
+module.exports = { analyzeText, warmUpML };

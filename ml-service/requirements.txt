@@ -1,0 +1,11 @@
+# ml-service/requirements.txt
+# Render isi file se packages install karta hai: pip install -r requirements.txt
+# VERSIONS PIN KI HAIN: model ko jis scikit-learn version se train kiya, wahi server pe chahiye,
+# warna joblib model load hone par error ya galat results aate hain.
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+scikit-learn==1.8.0
+joblib==1.5.3
+numpy==2.4.3
+scipy==1.17.1

@@ -1,12 +1,15 @@
 // client/src/pages/Checker.jsx
 // Main page: message paste karo -> /api/check -> risk meter, reasons, highlights.
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ClipboardPaste, Eraser, Search, Copy, Check, ExternalLink, ShieldAlert, Info } from "lucide-react";
 import api, { getErrorMessage } from "../api/axios.js";
 import RiskMeter from "../components/RiskMeter.jsx";
 import ReasonList from "../components/ReasonList.jsx";
 import HighlightedText from "../components/HighlightedText.jsx";
 import { getLevel } from "../utils/levels.js";
+import { useSlowHint } from "../hooks/useSlowHint.js";
+import WakeHint from "../components/WakeHint.jsx";
 
 const MAX_CHARS = 1000; // backend ke limit jaisa
 
@@ -56,12 +59,15 @@ function NextSteps({ level }) {
 }
 
 export default function Checker() {
-  const [text, setText] = useState("");
+  // Learn/Home se "Try this example" dabane par message pehle se bhara aata hai
+  const location = useLocation();
+  const [text, setText] = useState(location.state?.prefill || "");
   const [result, setResult] = useState(null);
   const [analysedText, setAnalysedText] = useState(""); // jis text pe result aaya (highlight ke liye)
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const slow = useSlowHint(loading); // 6 sec se zyada lage toh "server jag raha hai" dikhao
 
   const handlePaste = async () => {
     try {
@@ -172,6 +178,7 @@ export default function Checker() {
           {error && (
             <p className="mt-3 text-sm bg-risk-scam-bg text-risk-scam rounded-lg px-3 py-2" role="alert">{error}</p>
           )}
+          <WakeHint show={slow} />
 
           <p className="mt-4 text-xs bg-risk-warn-bg text-amber-800 rounded-lg px-3 py-2 flex items-start gap-2">
             <Info size={14} className="mt-0.5 shrink-0" />
